@@ -1,0 +1,15 @@
+# Arquivos compilados pelo java
+*.class
+out/
+bin/
+target/
+
+# Configs da ide
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Lixo do sistema operacional
+.DS_Store
+Thumbs.db
