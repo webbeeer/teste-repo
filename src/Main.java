@@ -29,7 +29,7 @@ public class Main {
             System.out.println("Status: Menor de idade");
         }
 
-        double imc = peso / Math.sqrt(height);
+        double imc = peso / Math.pow(height,2);
 
         if (imc < 18.5){
             System.out.println("Abaixo do peso");
