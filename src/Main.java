@@ -7,41 +7,44 @@ public class Main {
         System.out.print("Digite seu nome: ");
         String name = scanner.nextLine();
 
-        System.out.print("Digite sua idade: ");
-        int age = scanner.nextInt();
-
         System.out.print("Digite sua altura (ex: 1,75 ou 1.75): ");
         String heightInput = scanner.next();
         double height = Double.parseDouble(heightInput.replace(",", "."));
 
         System.out.print("Digite seu peso (kg): ");
-        double peso = scanner.nextDouble();
+        String pesoInput = scanner.next();
+        double peso = Double.parseDouble(pesoInput.replace(",", "."));
 
         System.out.println("\n--- Dados Cadastrados ---");
         System.out.println("Nome: " + name);
-        System.out.println("Idade: " + age + " anos");
         System.out.println("Altura: " + height + "m");
         System.out.println("Peso: " + peso + "kg");
 
-        if (age >= 18) {
-            System.out.println("Status: Maior de idade");
-        } else {
-            System.out.println("Status: Menor de idade");
-        }
 
-        double imc = peso / Math.pow(height,2);
+        double imc = calcularIMC(peso, height);
+        String classificao = classificarIMC(imc);
 
-        if (imc < 18.5){
-            System.out.println("Abaixo do peso");
-        } else if (imc < 24.9){
-            System.out.println("Peso normal");
-        } else {
-            System.out.println("Acima do peso");
-        }
-
-        System.out.println("IMC: " + imc);
+        System.out.printf("IMC: %.2f\n", imc);
+        System.out.println("Resultado: " + classificao);
 
         scanner.close();
 
     }
+
+    // Criacao de Metodos novos, lembrar de passar os argumentos
+
+    public static double calcularIMC(double peso, double height){
+        return peso / Math.pow(height, 2);
+    }
+
+    public static String classificarIMC(double imc){
+        if (imc < 18.5){
+            return "Abaixo do peso";
+        } else if (imc <= 24.9){
+            return "Peso normal";
+        } else {
+            return "Acima do peso";
+        }
+    }
+
 }
