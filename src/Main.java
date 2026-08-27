@@ -56,11 +56,16 @@ public class Main {
     }
 
     public static boolean verificarMaioridade(int age){
+
+        return age >= 18;
+
+        /*
         if(age >= 18){
             return true;
         } else {
             return false;
         }
+        */
     }
 
 }
