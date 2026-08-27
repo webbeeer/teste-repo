@@ -7,6 +7,9 @@ public class Main {
         System.out.print("Digite seu nome: ");
         String name = scanner.nextLine();
 
+        System.out.print("Digite sua idade: ");
+        int age = scanner.nextInt();
+
         System.out.print("Digite sua altura (ex: 1,75 ou 1.75): ");
         String heightInput = scanner.next();
         double height = Double.parseDouble(heightInput.replace(",", "."));
@@ -17,6 +20,7 @@ public class Main {
 
         System.out.println("\n--- Dados Cadastrados ---");
         System.out.println("Nome: " + name);
+        System.out.println("Idade: " + age);
         System.out.println("Altura: " + height + "m");
         System.out.println("Peso: " + peso + "kg");
 
@@ -26,6 +30,10 @@ public class Main {
 
         System.out.printf("IMC: %.2f\n", imc);
         System.out.println("Resultado: " + classificao);
+
+        boolean isMaior = verificarMaioridade(age);
+
+        System.out.println("Maior de idade: " + isMaior);
 
         scanner.close();
 
@@ -44,6 +52,14 @@ public class Main {
             return "Peso normal";
         } else {
             return "Acima do peso";
+        }
+    }
+
+    public static boolean verificarMaioridade(int age){
+        if(age >= 18){
+            return true;
+        } else {
+            return false;
         }
     }
 
