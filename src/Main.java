@@ -22,6 +22,8 @@ public class Main {
             String pesoInput = scanner.next();
             double peso = Double.parseDouble(pesoInput.replace(",", "."));
 
+            scanner.nextLine(); // toda vez q salva algo na memoria tem um \n no final e ele ficou ali no peso pq o .next() guarda tudo
+
             System.out.println("\n--- Dados Cadastrados ---");
             System.out.println("Nome: " + name);
             System.out.println("Idade: " + age);
@@ -39,7 +41,7 @@ public class Main {
 
             System.out.println("Maior de idade: " + isMaior);
 
-            System.out.println("Deseja calcular outro IMC? (s/n): ");
+            System.out.print("Deseja calcular outro IMC? (s/n): ");
             String ans = scanner.nextLine();
 
             if (ans.equalsIgnoreCase("n")) {
