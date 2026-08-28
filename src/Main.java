@@ -3,37 +3,50 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-
-        System.out.print("Digite seu nome: ");
-        String name = scanner.nextLine();
-
-        System.out.print("Digite sua idade: ");
-        int age = scanner.nextInt();
-
-        System.out.print("Digite sua altura (ex: 1,75 ou 1.75): ");
-        String heightInput = scanner.next();
-        double height = Double.parseDouble(heightInput.replace(",", "."));
-
-        System.out.print("Digite seu peso (kg): ");
-        String pesoInput = scanner.next();
-        double peso = Double.parseDouble(pesoInput.replace(",", "."));
-
-        System.out.println("\n--- Dados Cadastrados ---");
-        System.out.println("Nome: " + name);
-        System.out.println("Idade: " + age);
-        System.out.println("Altura: " + height + "m");
-        System.out.println("Peso: " + peso + "kg");
+        boolean continuar = true;
 
 
-        double imc = calcularIMC(peso, height);
-        String classificao = classificarIMC(imc);
+        while (continuar) {
 
-        System.out.printf("IMC: %.2f\n", imc);
-        System.out.println("Resultado: " + classificao);
+            System.out.print("Digite seu nome: ");
+            String name = scanner.nextLine();
 
-        boolean isMaior = verificarMaioridade(age);
+            System.out.print("Digite sua idade: ");
+            int age = scanner.nextInt();
 
-        System.out.println("Maior de idade: " + isMaior);
+            System.out.print("Digite sua altura (ex: 1,75 ou 1.75): ");
+            String heightInput = scanner.next();
+            double height = Double.parseDouble(heightInput.replace(",", "."));
+
+            System.out.print("Digite seu peso (kg): ");
+            String pesoInput = scanner.next();
+            double peso = Double.parseDouble(pesoInput.replace(",", "."));
+
+            System.out.println("\n--- Dados Cadastrados ---");
+            System.out.println("Nome: " + name);
+            System.out.println("Idade: " + age);
+            System.out.println("Altura: " + height + "m");
+            System.out.println("Peso: " + peso + "kg");
+
+
+            double imc = calcularIMC(peso, height);
+            String classificao = classificarIMC(imc);
+
+            System.out.printf("IMC: %.2f\n", imc);
+            System.out.println("Resultado: " + classificao);
+
+            boolean isMaior = verificarMaioridade(age);
+
+            System.out.println("Maior de idade: " + isMaior);
+
+            System.out.println("Deseja calcular outro IMC? (s/n): ");
+            String ans = scanner.nextLine();
+
+            if (ans.equalsIgnoreCase("n")) {
+                continuar = false;
+                System.out.println("--- Programa Finalizado ---");
+            }
+        }
 
         scanner.close();
 
